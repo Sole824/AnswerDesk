@@ -1,89 +1,140 @@
-:root{--tx:#fff;--mu:rgba(235,235,245,.62);--bd:rgba(255,255,255,.08);--blue:#0A84FF;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
-html{background:#000;scroll-behavior:smooth;scroll-padding-top:90px}
-*{box-sizing:border-box}
-body{margin:0;font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;color:var(--tx);-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 480px at 50% -12%,rgba(255,255,255,.1),transparent 70%)}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-section{padding:68px 0}
-.glass,.card,details{background:rgba(255,255,255,.04);-webkit-backdrop-filter:blur(40px) saturate(160%);backdrop-filter:blur(40px) saturate(160%);border:1px solid rgba(255,255,255,.06);border-top-color:rgba(255,255,255,.2);border-radius:26px;box-shadow:0 14px 36px -16px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.06)}
-.card{padding:22px}
-nav{position:fixed;z-index:9;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:7px 7px 7px 18px;border-radius:99px;white-space:nowrap;background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(40px) saturate(180%);backdrop-filter:blur(40px) saturate(180%);border:1px solid var(--bd);border-top-color:rgba(255,255,255,.28);box-shadow:0 20px 50px -12px rgba(0,0,0,.9)}
-nav b{margin-right:10px;letter-spacing:-.02em}
-nav a.l{padding:8px 12px;border-radius:99px;font-size:15px;color:var(--mu);transition:background .2s,color .2s}
-nav a.l:hover{background:rgba(255,255,255,.1);color:#fff}
-.btn{display:inline-block;font-weight:600;font-size:16px;background:var(--blue);color:#fff;border-radius:99px;padding:11px 22px;box-shadow:0 8px 22px -8px rgba(10,132,255,.8),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s cubic-bezier(.2,.8,.2,1),filter .15s}
-.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.96)}
-.btn.g{background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
-nav .btn{padding:8px 16px;font-size:15px}
-.hero{padding:150px 0 40px;display:grid;gap:40px;grid-template-columns:1.15fr .85fr;align-items:center}
-h1{font-size:clamp(38px,6.4vw,66px);line-height:1.04;letter-spacing:-.04em;margin:0 0 18px;background:linear-gradient(180deg,#fff,rgba(255,255,255,.62));-webkit-background-clip:text;background-clip:text;color:transparent}
-h1 em{font-style:normal;background:linear-gradient(90deg,#0A84FF,#64D2FF);-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{font-size:clamp(28px,4.4vw,42px);letter-spacing:-.03em;line-height:1.1;margin:0 0 12px}
-h3{font-size:19px;margin:12px 0 6px;letter-spacing:-.01em}
-p{margin:0 0 12px}.mu{color:var(--mu)}.lead{font-size:20px;color:var(--mu);max-width:34em}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.pill{font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--c,#8E8E93) 20%,transparent);color:var(--c);border:1px solid color-mix(in srgb,var(--c,#8E8E93) 25%,transparent)}
-.alert{padding:20px}.alert b{display:block;font-size:20px;margin:12px 0 4px}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--c);font-weight:700;font-size:18px}
-.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.chips span{padding:10px 18px;border-radius:99px;font-weight:500;background:color-mix(in srgb,var(--c) 16%,transparent);border:1px solid color-mix(in srgb,var(--c) 28%,transparent)}
-details{padding:16px 20px;margin-bottom:10px}summary{cursor:pointer;font-weight:600;list-style:none}summary::-webkit-details-marker{display:none}details p{margin:10px 0 0;color:var(--mu)}
-.cta{text-align:center;padding:44px 22px}
-.cta a.m{color:#64D2FF}
-footer{padding:30px 0 calc(40px + env(safe-area-inset-bottom,0px));color:var(--mu);font-size:14px;text-align:center}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:120px}nav a.l{display:none}section{padding:48px 0}}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>AnswerDesk | Never lose a customer to a missed call</title><meta name="description" content="AnswerDesk builds assistants that answer calls and messages when you can’t, pass urgent ones to a human, and send you a summary.">
+<style>
+:root{--bg:#F5F6F8;--ink:#111827;--mu:#6B7280;--bd:#E8EAEE;--sh:0 1px 2px rgba(17,24,39,.04),0 14px 34px -18px rgba(17,24,39,.18);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+html{background:var(--bg)}*{box-sizing:border-box}
+body{margin:0;height:calc(100dvh - env(safe-area-inset-top,0px));display:flex;flex-direction:column;overflow:hidden;padding:0 20px env(safe-area-inset-bottom,0px);font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;color:var(--mu);-webkit-font-smoothing:antialiased}
+h1,h2,h3{color:var(--ink);margin:0;letter-spacing:-.03em}h2{font-size:clamp(22px,2.4vw,30px);line-height:1.1;margin-bottom:8px}h3{font-size:16px;margin-bottom:4px}p{margin:0}
+header{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--ink);font-size:18px;letter-spacing:-.02em}.logo i{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,#F7B733,#3D4FD1)}
+.pillnav{display:flex;gap:2px;padding:5px;background:#fff;border:1px solid var(--bd);border-radius:99px;box-shadow:var(--sh)}
+.pillnav button{font:inherit;font-size:14px;font-weight:500;border:0;background:none;color:var(--mu);padding:8px 16px;border-radius:99px;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s}
+.pillnav button:hover{color:var(--ink)}.pillnav button.on{background:var(--ink);color:#fff}
+.btn{font:inherit;display:inline-block;font-weight:600;font-size:15px;color:#fff;border:0;cursor:pointer;padding:11px 22px;border-radius:99px;background:linear-gradient(180deg,#2d3445,#0b0f19);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 18px -8px rgba(17,24,39,.7);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.btn:active{transform:scale(.96)}.btn.w{background:#fff;color:var(--ink);box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}header .btn{justify-self:end}
+.view{display:none;flex:1;min-height:0;gap:16px;grid-template-columns:repeat(12,1fr)}
+.view.on{display:grid;animation:in .4s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.card{background:#fff;border:1px solid var(--bd);border-radius:24px;padding:22px;box-shadow:var(--sh);position:relative;min-height:0;overflow:auto}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c7{grid-column:span 7}.c8{grid-column:span 8}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.bt{justify-content:space-between}.sm{font-size:12px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:4px 11px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);border:0;font-family:inherit}
+button.pill{cursor:pointer;transition:background .2s,color .2s}button.pill.on{background:var(--ink);color:#fff}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;margin:12px 0}
+.hook{font-size:clamp(22px,2.6vw,32px);font-weight:700;line-height:1.12;margin-bottom:8px}.hook em{font-style:normal;background:linear-gradient(90deg,#F59E0B,#3D4FD1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.alert{margin-top:14px;padding:14px;border:1px solid var(--bd);border-radius:18px;background:#FAFBFC;cursor:pointer}
+.live{width:8px;height:8px;border-radius:50%;background:#22C55E;animation:pl 1.6s infinite}@keyframes pl{50%{opacity:.3}}
+.det{max-height:0;overflow:hidden;transition:max-height .35s;font-size:13px}.alert.o .det{max-height:90px}.det p{padding-top:8px}
+.chart{display:flex;gap:12px;align-items:flex-end;height:100%;min-height:170px}.chart div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:11px;color:var(--ink);font-weight:500;line-height:1.25}
+.chart i{display:block;border-radius:12px 12px 6px 6px;background:linear-gradient(180deg,#60A5FA,#2563EB);margin-bottom:8px}
+form.pr{display:flex;gap:8px;padding:6px 6px 6px 18px;border-radius:99px;background:#F3F4F6;border:1px solid var(--bd)}
+form.pr input{flex:1;min-width:0;border:0;background:none;font:inherit;color:var(--ink);outline:0}
+form.pr button{width:34px;height:34px;border-radius:50%;border:0;color:#fff;cursor:pointer;background:linear-gradient(180deg,#2d3445,#0b0f19)}
+.reply{font-size:13px;margin-top:8px;min-height:20px;color:var(--ink)}
+.big{font-size:clamp(54px,7vw,88px);font-weight:700;color:var(--ink);letter-spacing:-.05em;line-height:1;margin:14px 0 4px}.big small{font-size:18px;letter-spacing:-.01em;font-weight:600}
+.bar{margin-top:14px;font-size:13px}.bar div{height:9px;border-radius:99px;background:#EEF0F3;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:var(--c)}
+.dm{display:flex;gap:10px;height:72px;margin:12px 0}.dc{display:grid;grid-template-rows:repeat(8,1fr);gap:3px;flex:1;transition:opacity .3s}.dc i{aspect-ratio:1;height:100%;border-radius:50%;justify-self:center}
+.vivid{color:#fff;border:0;background:linear-gradient(135deg,#F7B733 0%,#F08A24 24%,#4352D8 64%,#1B2A9B 100%);box-shadow:0 22px 44px -20px rgba(43,58,200,.7),inset 0 1px 0 rgba(255,255,255,.45);display:flex;flex-direction:column;justify-content:space-between}
+.vivid::after{content:"";position:absolute;inset:0;background:radial-gradient(420px 220px at 10% -10%,rgba(255,255,255,.35),transparent 65%);pointer-events:none}
+.vivid>*{position:relative;z-index:1}.vivid h2,.vivid h3{color:#fff}.vivid p{color:rgba(255,255,255,.92)}.vivid .btn{align-self:flex-start}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
+.steps::before{content:"";position:absolute;top:17px;left:17px;right:17px;height:2px;background:linear-gradient(90deg,#3B5BFF,#16A34A,#F59E0B,#EC4899)}
+.st b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;border:2px solid var(--c);color:var(--c);margin-bottom:12px;position:relative;z-index:1}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.three>div{padding:4px 0}
+.ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;margin-bottom:10px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c)}.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.list{display:flex;flex-direction:column;gap:8px;margin-top:14px;align-items:flex-start}
+.chat{display:flex;flex-direction:column;gap:10px;margin:16px 0}.bub{max-width:82%;padding:12px 16px;border-radius:20px;color:var(--ink);background:#F3F4F6}.bub.a{align-self:flex-end;background:var(--ink);color:#fff}.bub small{display:block;opacity:.6;font-size:11px;margin-bottom:2px}
+dl{display:grid;grid-template-columns:84px 1fr;gap:8px 12px;margin:10px 0 0}dt{color:var(--mu)}dd{margin:0;color:var(--ink);font-weight:500}
+.fd{animation:in .3s}
+.acc{border:1px solid var(--bd);border-radius:18px;margin-top:10px}.q{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 18px;cursor:pointer;font-weight:600;color:var(--ink)}
+.pm{width:26px;height:26px;border-radius:50%;background:#F3F4F6;display:grid;place-items:center;transition:transform .3s,background .3s;flex:none}.acc.open .pm{transform:rotate(45deg);background:var(--ink);color:#fff}
+.a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}.acc.open .a{grid-template-rows:1fr}.a>div{overflow:hidden}.a p{padding:0 18px 16px}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.foot{flex:none;text-align:center;font-size:12px;padding:8px 0}
+.scrim{position:fixed;inset:0;background:rgba(17,24,39,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:none;place-items:center;z-index:30;padding:16px}.scrim.on{display:grid}
+.mod{background:#fff;border-radius:28px;padding:34px;max-width:460px;text-align:center;box-shadow:0 30px 80px -20px rgba(17,24,39,.5);animation:in .3s}.mod p{margin:6px 0 20px}.mod a{text-decoration:underline}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:900px){body{height:auto;overflow:auto}header{grid-template-columns:1fr auto}.pillnav{grid-row:2;grid-column:1/-1;overflow-x:auto}.view,.view.on{grid-template-rows:none!important}.view>*{grid-column:1/-1!important}.two,.three,.steps,.mini{grid-template-columns:1fr}.steps::before{display:none}.card{overflow:visible}}
 </style></head><body>
-<nav><b>AnswerDesk</b><a class="l" href="#how">How it works</a><a class="l" href="#who">Who it’s for</a><a class="l" href="#faq">FAQ</a><a class="btn" href="#contact" data-mail>Get started</a></nav>
-<main class="wrap">
-<div class="hero"><div>
-<h1>Never lose a customer to a <em>missed call.</em></h1>
-<p class="lead">AnswerDesk builds assistants that answer your calls and messages when you can’t, pass urgent ones straight to a person, and send you a clear summary instead of a voicemail.</p>
-<div class="row"><a class="btn" href="#contact" data-mail>Start with a one-week count</a><a class="btn g" href="#how">See how it works</a></div></div>
-<div class="glass alert"><div class="row"><span class="pill" style="--c:#FF453A">Urgent</span><span class="mu" style="font-size:14px">Example alert</span></div>
-<b>No heat in unit 4B</b><p class="mu">The caller heard that help is on the way. The on-call list was texted, and the next person is contacted if nobody confirms.</p>
-<div class="row"><span class="pill" style="--c:#30D158">Owner texted</span><span class="pill" style="--c:#0A84FF">Next contact queued</span></div></div></div>
+<header><div class="logo"><i></i>AnswerDesk</div>
+<nav class="pillnav"><button data-t="ov" class="on">Overview</button><button data-t="hw">How It Works</button><button data-t="in">Industries</button><button data-t="tf">Trust &amp; FAQ</button></nav>
+<button class="btn" data-open>Get Started</button></header>
 
-<section><h2>Missed calls cost real jobs.</h2><p class="lead">When everyone is busy, the phone rings out and the customer calls the next business. You never even find out.</p>
-<div class="grid" style="margin-top:26px">
-<div class="card" style="--c:#0A84FF"><div class="ic" style="--c:#0A84FF"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div><h3>Answers when you can’t</h3><p class="mu">Lunch rush, under a sink, with a customer, or after hours. Callers always get a reply, never dead air.</p></div>
-<div class="card"><div class="ic" style="--c:#FF9F0A"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></div><h3>Urgent goes to a human</h3><p class="mu">Anything urgent, or anything it’s unsure about, is flagged and passed on straight away. You choose who gets alerted and in what order.</p></div>
-<div class="card"><div class="ic" style="--c:#BF5AF2"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg></div><h3>Summaries, not voicemail</h3><p class="mu">A short text or email with the name, number and what they need, so you can act in seconds.</p></div>
-</div></section>
+<section class="view on" id="ov" style="grid-template-rows:1.3fr 1fr">
+<div class="card c8"><div class="row bt"><span class="pill" style="--c:#2563EB">Call flow</span><span class="row sm"><span class="live"></span>Example flow</span></div>
+<div class="two"><div><div class="hook">Never lose a customer to a <em>missed call.</em></div><p>Assistants that answer your calls and messages when you can’t, pass urgent ones straight to a person, and send you a clear summary instead of a voicemail.</p>
+<div class="alert" id="al"><div class="row"><span class="pill" style="--c:#EF4444">Urgent</span><b style="color:var(--ink)">No heat in unit 4B</b></div><div class="row" style="margin-top:8px"><span class="pill" style="--c:#16A34A">Owner texted</span><span class="pill" style="--c:#3B5BFF">Next contact queued</span></div><div class="det"><p>The caller heard that help is on the way. The on-call list was texted, and the next person is contacted if nobody confirms.</p></div></div></div>
+<div class="chart"><div><i style="height:92%"></i>Incoming Calls</div><div><i style="height:80%"></i>AI Answered</div><div><i style="height:34%"></i>Urgent Passed to Human</div><div><i style="height:80%"></i>Summary Sent</div></div></div>
+<form class="pr" id="pf"><input id="pi" placeholder="Test a scenario or ask a question..." autocomplete="off"><button aria-label="Send">↑</button></form><div class="reply" id="pr"></div></div>
+<div class="card c4"><div class="row bt"><span class="pill" style="--c:#16A34A">Missed Call Recovery</span><span class="sm">Example view</span></div>
+<div class="big">0 <small>Missed Calls</small></div><p class="sm">Your starting number comes from the one-week count.</p>
+<div class="bar">After-Hours &amp; Lunch Rush<div><i style="--c:#3B82F6;width:88%"></i></div></div><div class="bar">Urgent Human Escalations<div><i style="--c:#FF6B81;width:46%"></i></div></div><div class="bar">Instant Text/Email Summaries<div><i style="--c:#22C55E;width:100%"></i></div></div></div>
+<div class="card c4"><h3>Escalation Accuracy</h3><p class="sm">Anything unclear is treated as urgent and sent to a person.</p>
+<svg viewBox="0 0 260 100" style="width:100%;margin:10px 0"><path d="M6 86H56V66H106V66H146V40H196V40H226V12H254" fill="none" stroke="#FF6B81" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 86H56V66H106V66H146V40H196V40H226V12H254V100H6z" fill="#FF6B81" opacity=".1"/><circle cx="56" cy="66" r="4" fill="#fff" stroke="#FF6B81" stroke-width="2"/><circle cx="146" cy="40" r="4" fill="#fff" stroke="#FF6B81" stroke-width="2"/><circle cx="254" cy="12" r="5" fill="#FF6B81"/></svg>
+<span class="pill" style="--c:#FF6B81">If unsure → Sent to a person</span></div>
+<div class="card c4"><h3>Business Types</h3><div class="dm" id="dm"></div><div class="row" id="ovp"></div><div class="sm" style="margin-top:10px;color:var(--ink)" id="pvs"></div></div>
+<div class="card c4 vivid"><div><h3>One-Week Missed Call Count</h3><h2 style="color:#fff;margin:6px 0 0">Fixed Monthly Price, No Logins</h2></div><p>Start with a one-week count. No logins, no commitment.</p><button class="btn w" data-open>Get Started</button></div>
+</section>
 
-<section id="how"><h2>How it works</h2><p class="lead">Small steps, no big commitment up front.</p>
-<div class="grid" style="margin-top:26px">
-<div class="card"><div class="ic" style="--c:#0A84FF">1</div><h3>Count the missed calls</h3><p class="mu">We start with a one-week count of how many calls you miss. No logins, no customer details.</p></div>
-<div class="card"><div class="ic" style="--c:#30D158">2</div><h3>Set the rules together</h3><p class="mu">You decide what it says, who gets alerted, and how long to wait before trying the next person.</p></div>
-<div class="card"><div class="ic" style="--c:#FF9F0A">3</div><h3>Try to break it</h3><p class="mu">Call it yourself and test the awkward cases before anything goes live.</p></div>
-<div class="card"><div class="ic" style="--c:#FF375F">4</div><h3>Go live on a fixed price</h3><p class="mu">A flat monthly price, in writing, before you decide anything.</p></div>
-</div></section>
+<section class="view" id="hw" style="grid-template-rows:1fr 1fr">
+<div class="card c4"><h2>Missed calls cost real jobs.</h2><p>When everyone is busy, the phone rings out and the customer calls the next business. You never even find out.</p></div>
+<div class="card c8"><div class="three">
+<div><div class="ic" style="--c:#3B5BFF"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div><h3>Answers when you can’t</h3><p>Lunch rush, under a sink, with a customer, or after hours. Callers always get a reply, never dead air.</p></div>
+<div><div class="ic" style="--c:#F59E0B"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></div><h3>Urgent goes to a human</h3><p>Anything urgent, or anything it’s unsure about, is flagged and passed on straight away. You choose who gets alerted and in what order.</p></div>
+<div><div class="ic" style="--c:#8B5CF6"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg></div><h3>Summaries, not voicemail</h3><p>A short text or email with the name, number and what they need, so you can act in seconds.</p></div></div></div>
+<div class="card c4"><h2>How it works</h2><p>Small steps, no big commitment up front.</p></div>
+<div class="card c8"><div class="steps">
+<div class="st" style="--c:#3B5BFF"><b>1</b><h3>Count the missed calls</h3><p>We start with a one-week count of how many calls you miss. No logins, no customer details.</p></div>
+<div class="st" style="--c:#16A34A"><b>2</b><h3>Set the rules together</h3><p>You decide what it says, who gets alerted, and how long to wait before trying the next person.</p></div>
+<div class="st" style="--c:#F59E0B"><b>3</b><h3>Try to break it</h3><p>Call it yourself and test the awkward cases before anything goes live.</p></div>
+<div class="st" style="--c:#EC4899"><b>4</b><h3>Go live on a fixed price</h3><p>A flat monthly price, in writing, before you decide anything.</p></div></div></div>
+</section>
 
-<section id="who"><h2>Built for businesses where the phone never stops.</h2>
-<div class="chips"><span style="--c:#FF9F0A">Restaurants</span><span style="--c:#0A84FF">Plumbers and trades</span><span style="--c:#30D158">Dental clinics</span><span style="--c:#BF5AF2">Property managers</span><span style="--c:#FF375F">Auto shops</span></div></section>
+<section class="view" id="in">
+<div class="card c4"><h2>Built for businesses where the phone never stops.</h2><div class="list" id="inp"></div></div>
+<div class="card c8" id="scr"></div>
+</section>
 
-<section><h2>Built on trust.</h2>
-<div class="grid" style="margin-top:22px">
-<div class="card"><h3>If it’s unsure, it escalates</h3><p class="mu">Anything unclear is treated as urgent and sent to a person.</p></div>
-<div class="card"><h3>It never gives advice</h3><p class="mu">It routes calls and takes messages. It doesn’t give medical, legal or other advice.</p></div>
-<div class="card"><h3>You write the script</h3><p class="mu">You decide what it says and when it can say more. Your regulars still get you when you’re free.</p></div>
-<div class="card"><h3>Straight answers</h3><p class="mu">If your setup can’t do something, we’ll tell you instead of selling around it.</p></div>
-</div></section>
+<section class="view" id="tf">
+<div class="card c5"><h2>Built on trust.</h2><div class="mini">
+<div><h3>If it’s unsure, it escalates</h3><p>Anything unclear is treated as urgent and sent to a person.</p></div>
+<div><h3>It never gives advice</h3><p>It routes calls and takes messages. It doesn’t give medical, legal or other advice.</p></div>
+<div><h3>You write the script</h3><p>You decide what it says and when it can say more. Your regulars still get you when you’re free.</p></div>
+<div><h3>Straight answers</h3><p>If your setup can’t do something, we’ll tell you instead of selling around it.</p></div></div></div>
+<div class="card c7"><h2>Questions</h2>
+<div class="acc"><button class="q" aria-expanded="false">Will it replace my staff?<span class="pm">+</span></button><div class="a"><div><p>No. It covers the moments nobody can pick up: rush hours, lunch breaks, after hours. Your team stays the voice of your business.</p></div></div></div>
+<div class="acc"><button class="q" aria-expanded="false">What do you need access to?<span class="pm">+</span></button><div class="a"><div><p>For the one-week count, nothing. A screenshot or a number from your phone’s missed-call list is enough. We’ll explain what any later setup needs before you decide.</p></div></div></div>
+<div class="acc"><button class="q" aria-expanded="false">Can I hear it before I pay?<span class="pm">+</span></button><div class="a"><div><p>Yes. You can call it yourself and try to break it before it goes anywhere near your customers.</p></div></div></div>
+<div class="acc"><button class="q" aria-expanded="false">What does it cost?<span class="pm">+</span></button><div class="a"><div><p>A flat monthly price, quoted in writing once we know your setup. No per-call surprises.</p></div></div></div></div>
+</section>
+<div class="foot">© 2026 AnswerDesk</div>
 
-<section id="faq"><h2>Questions</h2>
-<details><summary>Will it replace my staff?</summary><p>No. It covers the moments nobody can pick up: rush hours, lunch breaks, after hours. Your team stays the voice of your business.</p></details>
-<details><summary>What do you need access to?</summary><p>For the one-week count, nothing. A screenshot or a number from your phone’s missed-call list is enough. We’ll explain what any later setup needs before you decide.</p></details>
-<details><summary>Can I hear it before I pay?</summary><p>Yes. You can call it yourself and try to break it before it goes anywhere near your customers.</p></details>
-<details><summary>What does it cost?</summary><p>A flat monthly price, quoted in writing once we know your setup. No per-call surprises.</p></details></section>
-
-<section id="contact"><div class="glass cta"><h2>See what missed calls are costing you.</h2><p class="lead" style="margin:0 auto 22px">Start with a one-week count. No logins, no commitment.</p><a class="btn" href="#contact" data-mail>Email AnswerDesk</a><p class="mu" style="margin:16px 0 0;font-size:15px"><a class="m" id="mail" href="#contact"></a></p></div></section>
-</main>
-<footer>© 2026 AnswerDesk</footer>
+<div class="scrim" id="md"><div class="mod"><h2>See what missed calls are costing you.</h2><p>Start with a one-week count. No logins, no commitment.</p><a class="btn w" id="em" href="#" style="background:linear-gradient(180deg,#2d3445,#0b0f19);color:#fff;text-decoration:none">Email AnswerDesk</a><p class="sm" style="margin:14px 0 0"><span id="mail"></span></p><button class="btn w" id="cl" style="margin-top:14px;box-shadow:none;background:#F3F4F6;color:var(--ink)">Close</button></div></div>
 <script>
 const EMAIL=''; // put your email here, for example hello@yourdomain.com
-const ok=EMAIL.includes('@'),href=ok?'mailto:'+EMAIL+'?subject='+encodeURIComponent('One-week missed-call count'):'#contact';
-document.querySelectorAll('[data-mail]').forEach(a=>{if(ok)a.href=href});
-const m=document.getElementById('mail');m.textContent=ok?EMAIL:'Add your email in the page code';if(ok)m.href=href;
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),ok=EMAIL.includes('@');
+$('#em').href=ok?'mailto:'+EMAIL+'?subject='+encodeURIComponent('One-week missed-call count'):'#';$('#mail').textContent=ok?EMAIL:'Add your email in the page code';
+const md=$('#md');$$('[data-open]').forEach(b=>b.onclick=()=>md.classList.add('on'));$('#cl').onclick=()=>md.classList.remove('on');
+md.onclick=e=>{if(e.target==md)md.classList.remove('on')};addEventListener('keydown',e=>{if(e.key=='Escape')md.classList.remove('on')});
+$$('.pillnav button').forEach(b=>b.onclick=()=>{$$('.pillnav button').forEach(x=>x.classList.toggle('on',x==b));$$('.view').forEach(v=>v.classList.toggle('on',v.id==b.dataset.t))});
+$$('.acc').forEach(a=>{const q=a.querySelector('.q');q.onclick=()=>q.setAttribute('aria-expanded',a.classList.toggle('open'))});
+$('#al').onclick=()=>$('#al').classList.toggle('o');
+const IND={'Restaurants':{s:'Restaurants',t:'Table for 4, Saturday 7:30 PM',c:'Can I book a table for four on Saturday at 7:30?',a:'I’ve passed your request to the team to confirm. Can I take your name and number?',n:'Booking request',u:'Normal',x:'Request texted to the host to confirm'},
+'Plumbers and trades':{s:'Plumbers',t:'Water coming through the ceiling',c:'There’s water coming through my ceiling.',a:'The owner has been alerted and will call you as soon as they can.',n:'Emergency callout',u:'Urgent',x:'Owner texted now, next contact queued'},
+'Dental clinics':{s:'Dental',t:'Patient reports pain and swelling',c:'My jaw is swollen and it really hurts.',a:'I’m getting someone to help you now. Someone will call you as soon as they can.',n:'Needs a clinician',u:'Urgent',x:'Passed to the on-call line, no advice given'},
+'Property managers':{s:'Property',t:'No heat in unit 4B',c:'We have no heat in unit 4B.',a:'I’m alerting the on-call team now. Someone will call you as soon as they can.',n:'Maintenance issue',u:'Urgent',x:'On-call list texted, next person queued'},
+'Auto shops':{s:'Auto',t:'Brake noise, wants a quote',c:'My brakes are squeaking. Can I get a quote?',a:'I’ve noted that down and the shop will call you back. Can I take your name and number?',n:'Quote request',u:'Normal',x:'Summary texted, call back when free'}};
+const K=Object.keys(IND),H=[6,8,5,7,4];let cur=K[0];
+const pills=(sel,short)=>$(sel).innerHTML=K.map(k=>`<button class="pill" data-k="${k}" style="--c:#3B5BFF">${short?IND[k].s:k}</button>`).join('');
+pills('#ovp',1);pills('#inp',0);
+function show(k){cur=k;const d=IND[k],c=d.u=='Urgent'?'#EF4444':'#16A34A';
+$$('[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k==k));
+$('#dm').innerHTML=K.map((x,i)=>`<div class="dc" style="opacity:${x==k?1:.35}">${Array.from({length:8},(_,j)=>`<i style="background:${j>=8-H[i]?(i%2?'#22C55E':'#3B82F6'):'#E5E7EB'}"></i>`).join('')}</div>`).join('');
+$('#pvs').innerHTML=`<b>${d.t}</b> <span class="pill" style="--c:${c}">${d.u}</span><br>${d.x}`;
+const s=$('#scr');s.innerHTML=`<span class="pill" style="--c:#3B5BFF">Sample call script</span><h2 style="margin-top:12px">${k}</h2><div class="chat"><div class="bub"><small>Caller</small>${d.c}</div><div class="bub a"><small>AnswerDesk</small>${d.a}</div></div><dl><dt>Caller</dt><dd>Name and number captured</dd><dt>Need</dt><dd>${d.n}</dd><dt>Urgency</dt><dd><span class="pill" style="--c:${c}">${d.u}</span></dd><dt>Action</dt><dd>${d.x}</dd></dl>`;s.classList.remove('fd');void s.offsetWidth;s.classList.add('fd')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)show(b.dataset.k)});show(cur);
+$('#pf').onsubmit=e=>{e.preventDefault();const q=$('#pi').value.trim().toLowerCase();if(!q)return;let r='If it’s unsure, it’s treated as urgent and sent to a person.';
+if(/heat|leak|water|pain|swell|gas|fire|flood|urgent|emergenc|bleed/.test(q))r='Urgent: passed to a person right away. The on-call list is texted, then the next person if nobody confirms.';
+else if(/book|table|reserv|appointment/.test(q))r='Booking request: details are captured and texted to you to confirm.';
+else if(/price|cost|pay/.test(q))r='A flat monthly price, quoted in writing once we know your setup.';
+else if(/hour|open|close/.test(q))r='It answers with the hours you give it, and anything else goes to a person.';
+$('#pr').textContent='Simulated reply: '+r;$('#pi').value=''};
 </script></body></html>
